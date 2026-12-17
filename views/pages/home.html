@@ -1,0 +1,59 @@
+<section class="pascal">
+  <h1>Pascal's Triangle</h1>
+  <p class="lede">
+    Each entry is the sum of the two above it. Reduce the entries modulo <em>m</em> to see what patterns appear:
+    mod 2 gives the Sierpinski triangle, and other moduli give their own fractal patterns.
+  </p>
+
+  <form class="controls" id="controls" onsubmit="return false">
+    <div class="control">
+      <label for="rows">Rows</label>
+      <div class="control-row">
+        <input type="range" id="rows" min="1" max="512" value="16">
+        <input type="number" id="rows-num" min="1" max="512" value="16" aria-label="Rows (number)">
+      </div>
+    </div>
+
+    <div class="control">
+      <label class="check"><input type="checkbox" id="mod-on" checked> Reduce mod</label>
+      <div class="control-row">
+        <input type="number" id="mod" min="2" max="64" value="2" aria-label="Modulus">
+        <div class="quick" role="group" aria-label="Quick moduli">
+          <button type="button" data-mod="2">2</button>
+          <button type="button" data-mod="3">3</button>
+          <button type="button" data-mod="4">4</button>
+          <button type="button" data-mod="5">5</button>
+          <button type="button" data-mod="6">6</button>
+          <button type="button" data-mod="7">7</button>
+          <button type="button" data-mod="8">8</button>
+          <button type="button" data-mod="9">9</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="control">
+      <label for="color-mode">Colour</label>
+      <select id="color-mode">
+        <option value="residue">One colour per residue (mod ≤ 9)</option>
+        <option value="divisible">Divisible vs not divisible</option>
+        <option value="shade">Shade by residue</option>
+      </select>
+    </div>
+
+    <div class="control">
+      <label class="check"><input type="checkbox" id="show-nums" checked> Show numbers</label>
+      <span class="hint" id="nums-hint"></span>
+    </div>
+  </form>
+
+  <div class="legend" id="legend" aria-live="polite"></div>
+  <p class="stats" id="stats"></p>
+
+  <div class="triangle-wrap" id="triangle-wrap">
+    <canvas id="triangle" role="img" aria-label="Pascal's triangle"></canvas>
+    <div class="cell-hover" id="cell-hover" hidden></div>
+    <div class="tooltip" id="tooltip" hidden></div>
+  </div>
+</section>
+
+<script type="module" src="/js/pascal.js"></script>

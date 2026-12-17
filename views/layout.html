@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} | My Site</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/home">My Site</a>
+    <nav>
+      <a href="/home">Home</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {{{ content }}}
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> My Site</p>
+  </footer>
+
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "local-site",
+  "version": "1.0.0",
+  "description": "Minimal zero-dependency website baseplate",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
